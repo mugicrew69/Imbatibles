@@ -281,7 +281,7 @@ function route(){document.body.classList.toggle('dk',!!(CATS[location.hash.slice
 //  B) Vídeo mp4 guardado en la carpeta "videos":
 //     {cat:'calentamiento',title:'Título',desc:'Descripción',file:'videos/nombre.mp4'},
 // Categorías: calentamiento, juego-aereo, blocajes, juego-de-pies, uno-contra-uno, reflejos
-const VIDEOS=[
+const VIDEOS=[ {cat:'calentamiento',title:'Mi primer vídeo',desc:'Explicación del ejercicio',file:'videos/reflejos (1).mp4'},
 ];
 let CUR=null;
 function ytId(u){u=String(u||'');const m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:null)}
