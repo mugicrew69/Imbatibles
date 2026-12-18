@@ -142,6 +142,7 @@ body.dk .chips a{border-color:#ffffff44}
 .soon{text-align:center;min-height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .soonbox span{font-size:3.2rem}
 .soonbox b{display:block;font:400 clamp(2.6rem,10vw,6rem)/1.05 var(--d);color:var(--orange);letter-spacing:.06em;margin-top:8px}
+.vc iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
 </style>
 </head>
 <body>
@@ -274,23 +275,27 @@ function route(){document.body.classList.toggle('dk',!!(CATS[location.hash.slice
   cat.hidden=true;home.forEach(x=>x.hidden=!ids.includes(x.id));window.scrollTo(0,0)}
 }
 // ====== VÍDEOS ======
-// 1) Copia tu vídeo (mp4) a la carpeta "videos".
-// 2) Añade una línea aquí por cada vídeo. "cat" puede ser:
-//    calentamiento, juego-aereo, blocajes, juego-de-pies, uno-contra-uno, reflejos
-// Ejemplo:
-// {cat:'calentamiento',title:'Activación con balón',desc:'Explicación del ejercicio',file:'videos/activacion.mp4'},
+// Hay dos formas de añadir un vídeo. Pon una línea por vídeo dentro de VIDEOS:
+//  A) Vídeo de YouTube (sin límite de tamaño). Sube el vídeo a YouTube como "No listado" y pega su enlace:
+//     {cat:'calentamiento',title:'Título',desc:'Descripción',yt:'https://youtu.be/XXXXXXXXXXX'},
+//  B) Vídeo mp4 guardado en la carpeta "videos":
+//     {cat:'calentamiento',title:'Título',desc:'Descripción',file:'videos/nombre.mp4'},
+// Categorías: calentamiento, juego-aereo, blocajes, juego-de-pies, uno-contra-uno, reflejos
 const VIDEOS=[
 ];
 let CUR=null;
+function ytId(u){u=String(u||'');const m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:null)}
 function renderVids(){
  const box=document.getElementById('cV');box.replaceChildren();
  if(!CUR)return;
  VIDEOS.filter(v=>v.cat===CUR).forEach(v=>{
-  const c=el('article','vc'),vd=document.createElement('video');
-  vd.controls=true;vd.preload='metadata';vd.playsInline=true;vd.src=v.file;
-  const d=el('div','in');d.append(el('h3',null,v.title||''));
+  let m;const id=ytId(v.yt);
+  if(id){m=document.createElement('iframe');m.src='https://www.youtube-nocookie.com/embed/'+id;m.title=v.title||'Vídeo';m.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';m.allowFullscreen=true;m.loading='lazy';m.className='yt'}
+  else if(v.file){m=document.createElement('video');m.controls=true;m.preload='metadata';m.playsInline=true;m.src=v.file}
+  else return;
+  const c=el('article','vc'),d=el('div','in');d.append(el('h3',null,v.title||''));
   if(v.desc)d.append(el('p',null,v.desc));
-  c.append(vd,d);box.append(c)});
+  c.append(m,d);box.append(c)});
 }
 function renderAdmin(){}
 function renderLocked(c){
