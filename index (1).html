@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imbatibles · Entrenamiento de porteros</title>
+<meta name="description" content="Imbatibles: entrenamientos para porteros y entrenadores de porteros. Ejercicios gratuitos, campus y zona premium con vídeos explicativos.">
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fff;--surface:#fff;--text:#1a1040;--muted:#5d5683;--orange:#ff6a13;--cyan:#0aa9d6;--violet:#6a35e8;--hero:#1a0d4a;--hero2:#3b1a8f;--ht:#f6f2ff;--line:#ddd5f5;--d:Anton,Impact,"Arial Narrow",sans-serif;--b:Barlow,"Segoe UI",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+:root[data-theme="dark"]{--bg:#0f0830;--surface:#1b1050;--text:#f3efff;--muted:#a99ed6;--cyan:#38d6ff;--violet:#9a6bff;--hero:#0b0524;--line:#31216f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.6 var(--b)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:30}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.02;margin:0;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 5%;background:var(--hero);color:var(--ht);border-bottom:1px solid #ffffff1f}
+nav img{height:64px;width:auto;display:block}
+nav ul{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0;font-weight:600}
+nav ul a:hover{color:var(--orange)}
+.btn{display:inline-block;background:var(--orange);color:#1a0d00;padding:13px 28px;border-radius:10px;font:700 1rem var(--b);border:0;cursor:pointer;box-shadow:0 6px 0 #b24300;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #b24300}
+.btn.line{background:transparent;color:var(--ht);box-shadow:none;border:2px solid #ffffff66}
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,var(--hero2) 0,var(--hero) 65%);color:var(--ht);text-align:center;padding:48px 6% 130px}
+.hero::before,.hero::after{content:"";position:absolute;width:140%;height:70px;left:-20%;background:var(--orange);transform:rotate(-8deg);opacity:.9}
+.hero::before{bottom:46px}.hero::after{bottom:14px;background:var(--cyan);height:26px;opacity:.85}
+.hero>*{position:relative;z-index:1}
+.logo{width:min(340px,70vw);height:auto;filter:drop-shadow(0 0 40px #8a4dffaa);animation:pop 1s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.8) rotate(-4deg)}to{opacity:1;transform:none}}
+.hero h1{font-size:clamp(2.4rem,7.5vw,5rem);margin:20px 0 6px;text-transform:uppercase}
+.hero .sub{color:#cdbff5;margin:0 0 6px}
+.quotes{position:relative;min-height:170px;width:min(780px,100%);margin:20px auto 8px}
+.q{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0;transform:scale(.97) translateY(12px);filter:blur(4px);transition:opacity .9s,transform .9s,filter .9s}
+.q.on{opacity:1;transform:none;filter:none}
+.q p{font:600 clamp(1.15rem,3.2vw,1.7rem)/1.35 var(--b);font-style:italic;margin:0 0 10px}
+.q b{color:var(--cyan);font-family:var(--d);font-weight:400;font-size:1.1rem;letter-spacing:.06em}
+.dots{display:flex;gap:8px;justify-content:center;margin:0 0 30px}
+.dots i{width:10px;height:10px;border-radius:5px;background:#ffffff44;transition:.4s}
+.dots i.on{width:30px;background:var(--orange)}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+section{padding:84px 6%;max-width:1120px;margin:0 auto}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:14px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 34px}
+.about{max-width:70ch;margin:0 auto;text-align:center}
+.about .lead{margin-left:auto;margin-right:auto}
+.photo{aspect-ratio:4/5;border-radius:24px 24px 24px 90px;background:linear-gradient(160deg,var(--violet),var(--hero));display:grid;place-items:center;text-align:center;color:#fff;padding:20px;border:3px solid var(--orange);font-weight:600}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;grid-column:span 2;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;transition:transform .2s}
+.tile:hover{transform:translateY(-5px) rotate(-.4deg)}
+.tile.big{grid-column:span 3;background:linear-gradient(135deg,var(--violet),var(--hero2));color:#fff;border:0}
+.tile.big p{color:#e4dbff}
+.tile.wide{grid-column:span 4;border-left:8px solid var(--orange)}
+.tile .em{font-size:2.6rem;position:absolute;top:18px;right:22px}
+.tile h3{font-size:1.7rem;margin-bottom:6px}
+.tile p{margin:0;color:var(--muted)}
+.premium{background:linear-gradient(135deg,var(--hero),var(--hero2));color:var(--ht);max-width:none;position:relative;overflow:hidden}
+.premium::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--orange) 0,transparent 68%);opacity:.5}
+.pin{max-width:1120px;margin:0 auto;position:relative}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0}
+.pc{border:1px solid #ffffff33;border-radius:20px;padding:26px;background:#ffffff12;backdrop-filter:blur(6px)}
+.pc h3{font-size:1.5rem;margin:8px 0}
+.pc p{margin:0;color:#d5c9fa}
+.price{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.price b{font:400 3.2rem var(--d);color:var(--orange)}
+#msg{margin-top:16px;color:var(--cyan);min-height:1.6em}
+footer{text-align:center;padding:36px 6%;color:var(--muted)}
+footer img{height:70px;display:block;margin:0 auto 10px}
+@media(max-width:760px){nav ul{gap:14px}nav>.btn{display:none}.about{grid-template-columns:1fr}.tile,.tile.big,.tile.wide{grid-column:span 6}.pgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+#cat{min-height:80vh}
+.back{display:inline-block;margin-bottom:22px;font-weight:700;color:var(--violet)}
+.back:hover{color:var(--orange)}
+.cath{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.cath .big{font-size:3.4rem}
+.cath h2{margin:0}
+.exl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:40px}
+.ex{background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--orange);border-radius:18px;padding:24px}
+.ex h3{font-size:1.5rem;margin-bottom:8px}
+.ex p{margin:0 0 12px;color:var(--muted)}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:600}
+.badge{display:inline-block;background:var(--cyan);color:#06222b;font-weight:700;font-size:.75rem;border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.empty{grid-column:1/-1;border:2px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--muted)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 36px}
+.chips a{border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:600}
+.chips a:hover,.chips a.on{background:var(--orange);border-color:var(--orange);color:#1a0d00}
+.banner{background:linear-gradient(135deg,var(--hero),var(--hero2));color:var(--ht);border-radius:20px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.banner h3{font-size:1.6rem}
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:28px}
+.vc{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.vc video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.vc .in{padding:16px 18px}
+.vc h3{font-size:1.3rem;margin-bottom:4px}
+.vc p{margin:0 0 10px;color:var(--muted)}
+.btn.sm{padding:6px 14px;font-size:.85rem;box-shadow:none}
+.adm{border:2px dashed var(--orange);border-radius:18px;padding:20px;margin-bottom:24px;display:grid;gap:10px}
+.adm input,.adm textarea{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);width:100%}
+.adm .st{color:var(--violet);font-weight:600}
+nav ul,nav .btn,nav .menu a{font:600 1rem/1.2 var(--b)}
+.soc{display:flex;gap:14px;justify-content:center;margin:6px 0 14px}
+.soc a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--hero);color:var(--ht);transition:background .2s,transform .2s}
+.soc a:hover{background:var(--orange);color:#1a0d00;transform:translateY(-3px)}
+.soc svg{width:22px;height:22px}
+.lk{display:block;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .2s,border-color .2s}
+.lk:hover{transform:translateY(-4px);border-color:var(--orange)}
+.lkw{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--hero)}
+.lkw .th{position:absolute;inset:-10%;background:radial-gradient(circle at 30% 40%,#ffffffaa 0,transparent 24%),radial-gradient(circle at 72% 62%,var(--orange) 0,transparent 32%),radial-gradient(circle at 55% 20%,var(--cyan) 0,transparent 28%),linear-gradient(135deg,var(--violet),var(--hero));filter:blur(14px)}
+.lko{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;padding:16px;background:#0b052499}
+.lko b{font-size:2.2rem;font-weight:400}
+.lko span{font-weight:700;max-width:22ch;line-height:1.3}
+.lk .in{padding:16px 18px}
+.lk h3{font-size:1.3rem;margin-bottom:4px}
+.lk p{margin:0;color:var(--muted)}
+.premium .tile,.premium .tile.big,.premium .tile.wide{grid-column:span 2;background:linear-gradient(135deg,var(--violet),var(--hero2));border:0;border-left:8px solid var(--orange);color:#fff}
+.premium .tile p{color:#e4dbff}
+@media(max-width:760px){.premium .tile,.premium .tile.big,.premium .tile.wide{grid-column:span 6}}
+body.dk{background:linear-gradient(135deg,var(--hero),var(--hero2));background-attachment:fixed;color:var(--ht)}
+body.dk .premium{background:none}
+body.dk footer{color:#cdbff5}
+body.dk .lead{color:#d5c9fa}
+body.dk .back{color:var(--cyan)}
+body.dk .back:hover{color:var(--orange)}
+body.dk .ex,body.dk .vc,body.dk .lk{color:var(--text)}
+body.dk .empty{color:#d5c9fa;border-color:#ffffff44}
+body.dk .banner{border:1px solid #ffffff44}
+body.dk .chips a{border-color:#ffffff44}
+#ejercicios{padding-left:max(6%,calc(50% - 560px));padding-right:max(6%,calc(50% - 560px))}
+#ejercicios>*{position:relative}
+#ejercicios .lead{color:#d5c9fa}
+.tile{color:var(--text)}
+.dd{position:relative;padding:14px 0}
+.menu{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(6px);min-width:230px;background:var(--hero);border:1px solid #ffffff22;border-radius:14px;padding:8px;display:grid;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 14px 30px #0006;z-index:40}
+.dd:hover .menu,.dd:focus-within .menu{opacity:1;visibility:visible;transform:translateX(-50%)}
+.menu a{padding:10px 14px;border-radius:8px;white-space:nowrap;font-weight:600}
+.menu a:hover{background:#ffffff1a;color:var(--orange)}
+@media(max-width:760px){.menu{left:0;transform:translateY(6px)}.dd:hover .menu,.dd:focus-within .menu{transform:none}}
+.soon{text-align:center;min-height:50vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.soonbox span{font-size:3.2rem}
+.soonbox b{display:block;font:400 clamp(2.6rem,10vw,6rem)/1.05 var(--d);color:var(--orange);letter-spacing:.06em;margin-top:8px}
+.vc iframe{width:100%;aspect-ratio:16/9;border:0;display:block;background:#000}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#inicio" aria-label="Imbatibles, inicio"><img src="logo.webp" alt="Imbatibles"></a>
+  <ul><li><a href="#inicio">Inicio</a></li><li class="dd"><a href="#ejercicios" aria-haspopup="true">Ejercicios</a><div class="menu"><a href="#calentamiento">🔥 Calentamiento</a><a href="#juego-aereo">✈️ Juego aéreo</a><a href="#blocajes">🧤 Blocajes y desvíos</a><a href="#juego-de-pies">👟 Juego de pies</a><a href="#uno-contra-uno">🎯 Uno contra uno</a><a href="#reflejos">⚡ Reacción y reflejos</a></div></li><li><a href="#campus">Campus</a></li><li><a href="#premium">Premium</a></li></ul>
+  <a class="btn" href="#premium">Zona premium</a>
+</nav>
+
+<header class="hero" id="inicio">
+  <img class="logo" src="logo.webp" alt="Logo de Imbatibles: guantes de portero y un balón">
+  <h1>Guantes puestos<br>Miedo fuera</h1>
+  <p class="sub">Ejercicios para porteros y entrenadores de porteros</p>
+  <div class="quotes" id="quotes" aria-live="polite"></div>
+  <div class="dots" id="dots"></div>
+  
+</header>
+
+<section id="presentacion">
+  <div class="about">
+    <div>
+      <h2>Quién está detrás de Imbatibles</h2>
+      <p class="lead">Soy portero y entrenador de porteros. Creé Imbatibles para compartir mis sesiones, mis ejercicios y mi forma de entender la posición.</p>
+      <p>Si eres portero, en esta web encontrarás entrenamientos organizados por áreas de trabajo: calentamiento, juego aéreo, blocajes y desvíos, juego de pies, uno contra uno, y reacción y reflejos. Cada ejercicio incluye una explicación clara de cómo se desarrolla, su duración, el nivel recomendado y el material necesario, de modo que puedas aplicarlo por tu cuenta y mejorar de forma progresiva.</p>
+      <p>Si eres entrenador de porteros, dispondrás de recursos listos para incorporar a tus sesiones, con una metodología coherente y fácil de adaptar a tu grupo de trabajo.</p>
+      <p>Los contenidos básicos son de acceso gratuito. En la zona premium encontrarás mis vídeos explicativos y sesiones completas, con un análisis más detallado de cada ejercicio, los errores más habituales y la forma de corregirlos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="premium" id="ejercicios"><div class="pin">
+  <h2>Entrenamientos gratuitos</h2>
+  <p class="lead" style="color:#d5c9fa">Elige qué quieres trabajar hoy.</p>
+  <div class="bento">
+    <a class="tile big" href="#calentamiento"><span class="em">🔥</span><h3>Calentamiento</h3><p>Activación, movilidad y coordinación específica para porteros.</p></a>
+    <a class="tile big" href="#juego-aereo"><span class="em">✈️</span><h3>Juego aéreo</h3><p>Salidas, blocaje de balones altos, despejes de puños y timing.</p></a>
+    <a class="tile wide" href="#blocajes"><span class="em">🧤</span><h3>Blocajes y desvíos</h3><p>Técnica de manos, colocación del cuerpo y control del rechace.</p></a>
+    <a class="tile" href="#juego-de-pies"><span class="em">👟</span><h3>Juego de pies</h3><p>Pase, control y salida de balón.</p></a>
+    <a class="tile" href="#uno-contra-uno"><span class="em">🎯</span><h3>Uno contra uno</h3><p>Lectura del atacante y ángulos.</p></a>
+    <a class="tile wide" href="#reflejos"><span class="em">⚡</span><h3>Reacción y reflejos</h3><p>Tareas rápidas para mejorar la velocidad de respuesta.</p></a>
+  </div></div>
+</section>
+
+<section class="premium" id="premium">
+ <div class="pin">
+  <h2>Zona premium</h2>
+  <p class="lead" style="color:#d5c9fa">Mis vídeos explicando cada ejercicio, sesiones completas y planificación para entrenadores.</p>
+  <div class="pgrid">
+    <div class="pc"><span>🎬</span><h3>Vídeos explicados</h3><p>Cada ejercicio paso a paso y con los errores más comunes.</p></div>
+    <div class="pc"><span>📋</span><h3>Sesiones completas</h3><p>Entrenamientos listos para aplicar, con objetivos y progresiones.</p></div>
+    <div class="pc"><span>🧠</span><h3>Para entrenadores</h3><p>Planificación semanal y metodología con porteros.</p></div>
+  </div>
+  <div class="price"><div><b>9,99 €</b> al mes</div><button class="btn" id="pay">Suscribirme</button></div>
+  <div id="msg"></div>
+ </div>
+</section>
+
+<section class="premium" id="campus"><div class="pin soon">
+  <h2>Campus Imbatibles</h2>
+  <div class="soonbox"><span>🧤</span><b>PRÓXIMAMENTE</b></div>
+</div></section>
+
+<main id="cat" hidden><section>
+  <a class="back" href="#ejercicios">← Todos los entrenamientos</a>
+  <div class="cath"><span class="big" id="cE"></span><h2 id="cT"></h2></div>
+  <p class="lead" id="cD"></p>
+  <div class="vl" id="cV"></div>
+  <div class="vl" id="cK"></div>
+  <div class="exl" id="cL"></div>
+  <div class="chips" id="cC"></div>
+  <div class="banner"><div><h3>¿Quieres verlo explicado en vídeo?</h3><div>En la zona premium explico cada ejercicio paso a paso.</div></div><a class="btn" href="#premium">Ver zona premium</a></div>
+</section></main>
+<footer><img src="logo.webp" alt=""><div class="soc"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3c.3 2.4 1.8 4 4 4.2v3.1c-1.5 0-2.9-.4-4-1.2v6.2a6 6 0 1 1-6-6c.3 0 .6 0 .9.1v3.2a2.9 2.9 0 1 0 2 2.7V3h3.1z"/></svg></a><a href="https://x.com/" target="_blank" rel="noopener" aria-label="Twitter / X"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3L14.2 10.6 22 21h-6.1l-4.8-6.3L5.6 21h-3l7-8.1L2.2 3h6.2l4.3 5.7L17.8 3zm-1 16.2h1.7L7.5 4.7H5.7l11.1 14.5z"/></svg></a></div><div>© 2026 Imbatibles</div></footer>
+
+<script>
+// EDITA AQUÍ las frases: {t:"texto",a:"autor"}
+const quotes=[
+ {t:"Si quieres ser un futbolista importante, también lo puedes ser siendo portero.",a:"Gianluigi Buffon"},
+ {t:"¿Qué diferencia hay entre los ganadores y los mediocres? Que los mediocres buscan no perder y los ganadores buscan ganar.",a:"José Luis Chilavert"},
+ {t:"Un gran portero se hace comiéndose 400 goles, siempre que no sean en el mismo campeonato.",a:"Amadeo Carrizo"},
+ {t:"No quieras ser como los demás. Haz que los demás quieran ser como tú.",a:"Gianluigi Buffon"},
+ {t:"El camino hacia el éxito está acompañado del fracaso. Pero los fracasos son la prueba hacia la grandeza.",a:"Oliver Kahn"},
+ {t:"Un héroe no necesita una capa, solo necesita un par de guantes.",a:""},
+ {t:"Para un portero no existe ningún escondite.",a:"Brad Friedel"}
+];
+const box=document.getElementById('quotes'),dots=document.getElementById('dots');
+quotes.forEach((x,i)=>{const d=document.createElement('div');d.className='q'+(i?'':' on');const p=document.createElement('p');p.textContent='“'+x.t+'”';const s=document.createElement('b');s.textContent=x.a;d.append(p,s);box.append(d);const o=document.createElement('i');if(!i)o.className='on';dots.append(o)});
+let n=0;setInterval(()=>{box.children[n].classList.remove('on');dots.children[n].className='';n=(n+1)%quotes.length;box.children[n].classList.add('on');dots.children[n].className='on'},6000);
+document.getElementById('pay').addEventListener('click',()=>{document.getElementById('msg').textContent='Los pagos se activarán próximamente.'});
+// ====== PÁGINAS DE ENTRENAMIENTO ======
+const CATS={
+ 'calentamiento':{t:'Calentamiento',e:'🔥',d:'Activación, movilidad y coordinación específica para porteros.'},
+ 'juego-aereo':{t:'Juego aéreo',e:'✈️',d:'Salidas, blocaje de balones altos, despejes de puños y timing.'},
+ 'blocajes':{t:'Blocajes y desvíos',e:'🧤',d:'Técnica de manos, colocación del cuerpo y control del rechace.'},
+ 'juego-de-pies':{t:'Juego de pies',e:'👟',d:'Pase, control y salida de balón.'},
+ 'uno-contra-uno':{t:'Uno contra uno',e:'🎯',d:'Lectura del atacante y reducción de ángulos.'},
+ 'reflejos':{t:'Reacción y reflejos',e:'⚡',d:'Tareas rápidas para mejorar la velocidad de respuesta.'}
+};
+// AÑADE AQUÍ TUS EJERCICIOS en la categoría que quieras. Formato:
+// {n:'Nombre',d:'Descripción y cómo se hace',min:10,nivel:'Todos',mat:'Balones, conos'}
+const EJ={
+ 'calentamiento':[
+  {n:"Movilidad y activación sin balón",d:"Trote suave alrededor del campo combinando movilidad de cadera, rotaciones de tronco y círculos de hombros. Después, skipping, talones al glúteo y desplazamientos laterales entre conos, aumentando poco a poco la intensidad.",min:8,nivel:"Todos",mat:"Conos"},
+  {n:"Escalera de coordinación",d:"Pasos rápidos por la escalera: un pie por hueco, dos pies por hueco y desplazamiento lateral. Se busca ritmo, apoyos ligeros y el cuerpo siempre equilibrado y con la mirada al frente.",min:8,nivel:"Todos",mat:"Escalera de agilidad"},
+  {n:"Lanzamientos y recepciones por parejas",d:"Dos porteros enfrentados a 6-8 metros se pasan el balón con las manos. Se empieza parado y se añade desplazamiento y giro. Sirve para activar manos, muñecas y vista antes de los blocajes.",min:10,nivel:"Todos",mat:"Balones"},
+  {n:"Blocajes progresivos",d:"El entrenador sirve balones suaves que van subiendo de dificultad: raso, media altura y alto. El portero se coloca detrás del balón y bloquea con las manos bien abiertas, sin prisa pero con precisión.",min:10,nivel:"Iniciación",mat:"Balones"},
+ ],
+ 'juego-aereo':[
+  {n:"Blocaje de balón alto centrado",d:"Servicio centrado desde 12-15 metros. El portero sale con una carrera corta, impulsa con una pierna, ataca el balón en el punto más alto y lo bloquea con las dos manos, llevándolo al pecho al caer.",min:10,nivel:"Iniciación",mat:"Balones"},
+  {n:"Salida con oposición",d:"Igual que el anterior, pero con un atacante que primero solo molesta y luego salta de verdad. Se trabaja la decisión de salir, la comunicación con la voz («mía») y proteger el balón tras el blocaje.",min:12,nivel:"Intermedio",mat:"Balones, un compañero"},
+  {n:"Despeje de puño",d:"Servicios cargados de gente o en situaciones donde no se puede blocar. El portero despeja con uno o dos puños, buscando altura y distancia, y siempre hacia las bandas, lejos de la zona de peligro.",min:10,nivel:"Intermedio",mat:"Balones, conos"},
+  {n:"Centros desde banda: salir o quedarse",d:"El entrenador alterna centros desde ambos lados con distintas velocidades y alturas. El portero lee la trayectoria y decide en cada uno si sale a por el balón o se mantiene bajo palos.",min:15,nivel:"Avanzado",mat:"Balones, varios jugadores"},
+ ],
+ 'blocajes':[
+  {n:"Blocaje de balón raso",d:"Servicios rasos al cuerpo. El portero se coloca detrás del balón, con las piernas juntas para formar una barrera, las manos hacia abajo con los dedos abiertos y el pecho recogiendo el balón.",min:10,nivel:"Iniciación",mat:"Balones"},
+  {n:"Desvío a córner",d:"Balones a media altura y alejados del cuerpo. Se desvía con la mano más alejada del balón, empujando hacia arriba y hacia fuera para mandarlo por encima del larguero o por fuera del palo.",min:10,nivel:"Intermedio",mat:"Balones"},
+  {n:"Estirada lateral",d:"Servicios rasos a un metro del portero. Se cae de lado apoyando primero la pierna, después la cadera y el hombro, con las manos por delante del balón. Es mejor empezar desde las rodillas e ir subiendo.",min:12,nivel:"Intermedio",mat:"Balones, colchoneta"},
+  {n:"Blocaje de disparo fuerte con rechace",d:"Disparos potentes desde 12-14 metros. Si no se puede blocar, se despeja el balón lejos de la portería y se reacciona enseguida al posible rebote para recuperarlo o cerrar el segundo remate.",min:12,nivel:"Avanzado",mat:"Balones"},
+ ],
+ 'juego-de-pies':[
+  {n:"Control orientado y pase",d:"Pases por parejas a 10 metros. El portero controla con una superficie y orienta el balón hacia el lado libre antes de devolver el pase raso. Se hace con ambas piernas.",min:10,nivel:"Iniciación",mat:"Balones, conos"},
+  {n:"Pase largo con empeine",d:"Golpeos largos a una zona marcada con conos a 30-40 metros. Se trabaja el apoyo, la inclinación del cuerpo y el contacto con el empeine para controlar la trayectoria y la dirección.",min:12,nivel:"Intermedio",mat:"Balones, conos"},
+  {n:"Salida de balón con compañeros",d:"En un rondo o circuito de pases, el portero participa como un jugador más. Se busca abrir el juego a los laterales y dar la opción de pase en cuanto el defensa recibe.",min:15,nivel:"Intermedio",mat:"Balones, conos, varios jugadores"},
+  {n:"Juego de pies bajo presión",d:"Un delantero presiona al portero cuando recibe. El portero decide rápido entre pase corto, pase largo o control y avance, y se trabaja mantener la calma con el balón.",min:12,nivel:"Avanzado",mat:"Balones, un compañero"},
+ ],
+ 'uno-contra-uno':[
+  {n:"Reducción de ángulos",d:"Un atacante conduce hacia la portería. El portero avanza para acortar el ángulo de tiro, colocándose siempre en la línea entre el balón y el centro de la portería, y se frena justo antes del disparo.",min:10,nivel:"Iniciación",mat:"Balones, conos"},
+  {n:"Salida a los pies",d:"El atacante se acerca con el balón demasiado largo. El portero sale decidido, baja el cuerpo y se lanza hacia el balón con las manos por delante, buscando blocarlo o desviarlo antes del contacto.",min:12,nivel:"Intermedio",mat:"Balones, un compañero"},
+  {n:"Duelo desde el lateral",d:"El atacante entra desde un lateral del área. El portero se adapta a su recorrido y se mantiene de pie hasta el último momento, evitando caerse antes de que el atacante decida.",min:12,nivel:"Intermedio",mat:"Balones, un compañero"},
+  {n:"Pase en profundidad",d:"Un pase por detrás de la defensa deja al delantero solo. El portero decide en segundos si sale a por el balón o si espera, y ejecuta la acción con velocidad y comunicación.",min:15,nivel:"Avanzado",mat:"Balones, dos compañeros"},
+ ],
+ 'reflejos':[
+  {n:"Pelotas de tenis contra la pared",d:"Se lanza una pelota de tenis contra una pared y se atrapa tras el rebote. Se varía la distancia, la mano y la altura. Mejora la coordinación entre ojos y manos.",min:8,nivel:"Todos",mat:"Pelota de tenis, pared"},
+  {n:"Reacción a dos balones",d:"Dos entrenadores colocados a los lados lanzan un balón cada uno, uno justo después del otro. El portero reacciona al primero y se prepara de inmediato para el segundo.",min:8,nivel:"Intermedio",mat:"Balones, dos compañeros"},
+  {n:"Disparos a corta distancia",d:"Remates rápidos desde 6-8 metros, sin tiempo para pensar. Se trabaja la posición base, el primer movimiento y la reacción explosiva con las manos o los pies.",min:10,nivel:"Intermedio",mat:"Balones"},
+  {n:"Rebotes imprevistos",d:"Se golpea el balón contra un obstáculo o una pared para que el rebote cambie de dirección. El portero debe reaccionar rápido y adaptar su posición a cada trayectoria inesperada.",min:10,nivel:"Avanzado",mat:"Balones, pared"},
+ ]
+};
+const cat=document.getElementById('cat');
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function render(k){
+ const c=CATS[k];document.title=c.t+' · Imbatibles';
+ cE.textContent=c.e;cT.textContent=c.t;cD.textContent=c.d;
+ cL.replaceChildren();
+ const list=EJ[k]||[];
+ if(!list.length)cL.append(el('div','empty','Aquí irán los ejercicios de '+c.t.toLowerCase()+'. Muy pronto subiré los primeros.'));
+ list.forEach(x=>{const d=el('article','ex');
+  if(x.ejemplo)d.append(el('span','badge','Ejemplo'));
+  d.append(el('h3',null,x.n),el('p',null,x.d));
+  const m=el('div','meta');
+  if(x.min)m.append(el('span',null,x.min+' min'));
+  if(x.nivel)m.append(el('span',null,x.nivel));
+  if(x.mat)m.append(el('span',null,x.mat));
+  d.append(m);cL.append(d)});
+ cC.replaceChildren();
+ Object.keys(CATS).forEach(o=>{const a=el('a',o===k?'on':'',CATS[o].t);a.href='#'+o;cC.append(a)});
+ CUR=k;renderVids();renderAdmin();renderLocked(c);
+}
+function route(){document.body.classList.toggle('dk',!!(CATS[location.hash.slice(1)]||['ejercicios','premium','campus'].includes(location.hash.slice(1))));
+ const h=location.hash.slice(1),home=document.querySelectorAll('.hero,#presentacion,#ejercicios,#premium,#campus');
+ if(CATS[h]){home.forEach(x=>x.hidden=true);render(h);cat.hidden=false;window.scrollTo(0,0)}
+ else{const ids=h==='ejercicios'?['ejercicios']:h==='premium'?['premium']:h==='campus'?['campus']:['inicio','presentacion'];
+  document.title=(h==='ejercicios'?'Entrenamientos gratuitos · Imbatibles':h==='premium'?'Zona premium · Imbatibles':h==='campus'?'Campus · Imbatibles':'Imbatibles · Entrenamiento de porteros');
+  cat.hidden=true;home.forEach(x=>x.hidden=!ids.includes(x.id));window.scrollTo(0,0)}
+}
+// ====== VÍDEOS ======
+// Hay dos formas de añadir un vídeo. Pon una línea por vídeo dentro de VIDEOS:
+//  A) Vídeo de YouTube (sin límite de tamaño). Sube el vídeo a YouTube como "No listado" y pega su enlace:
+//     {cat:'calentamiento',title:'Título',desc:'Descripción',yt:'https://youtu.be/XXXXXXXXXXX'},
+//  B) Vídeo mp4 guardado en la carpeta "videos":
+//     {cat:'calentamiento',title:'Título',desc:'Descripción',file:'videos/nombre.mp4'},
+// Los huecos de abajo ya están preparados: solo tienes que subir cada vídeo a la carpeta "videos" con el nombre exacto que aparece en 'file'.
+// Si el archivo todavía no existe, esa tarjeta no se muestra.
+// Categorías: calentamiento, juego-aereo, blocajes, juego-de-pies, uno-contra-uno, reflejos
+const VIDEOS=[
+ {cat:'calentamiento',title:"Movilidad y activación sin balón",desc:'Vídeo del ejercicio',file:'videos/calentamiento-1.mp4'},
+ {cat:'calentamiento',title:"Escalera de coordinación",desc:'Vídeo del ejercicio',file:'videos/calentamiento-2.mp4'},
+ {cat:'calentamiento',title:"Lanzamientos y recepciones por parejas",desc:'Vídeo del ejercicio',file:'videos/calentamiento-3.mp4'},
+ {cat:'calentamiento',title:"Blocajes progresivos",desc:'Vídeo del ejercicio',file:'videos/calentamiento-4.mp4'},
+ {cat:'juego-aereo',title:"Blocaje de balón alto centrado",desc:'Vídeo del ejercicio',file:'videos/juego-aereo-1.mp4'},
+ {cat:'juego-aereo',title:"Salida con oposición",desc:'Vídeo del ejercicio',file:'videos/juego-aereo-2.mp4'},
+ {cat:'juego-aereo',title:"Despeje de puño",desc:'Vídeo del ejercicio',file:'videos/juego-aereo-3.mp4'},
+ {cat:'juego-aereo',title:"Centros desde banda: salir o quedarse",desc:'Vídeo del ejercicio',file:'videos/juego-aereo-4.mp4'},
+ {cat:'blocajes',title:"Blocaje de balón raso",desc:'Vídeo del ejercicio',file:'videos/blocajes-1.mp4'},
+ {cat:'blocajes',title:"Desvío a córner",desc:'Vídeo del ejercicio',file:'videos/blocajes-2.mp4'},
+ {cat:'blocajes',title:"Estirada lateral",desc:'Vídeo del ejercicio',file:'videos/blocajes-3.mp4'},
+ {cat:'blocajes',title:"Blocaje de disparo fuerte con rechace",desc:'Vídeo del ejercicio',file:'videos/blocajes-4.mp4'},
+ {cat:'juego-de-pies',title:"Control orientado y pase",desc:'Vídeo del ejercicio',file:'videos/juego-de-pies-1.mp4'},
+ {cat:'juego-de-pies',title:"Pase largo con empeine",desc:'Vídeo del ejercicio',file:'videos/juego-de-pies-2.mp4'},
+ {cat:'juego-de-pies',title:"Salida de balón con compañeros",desc:'Vídeo del ejercicio',file:'videos/juego-de-pies-3.mp4'},
+ {cat:'juego-de-pies',title:"Juego de pies bajo presión",desc:'Vídeo del ejercicio',file:'videos/juego-de-pies-4.mp4'},
+ {cat:'uno-contra-uno',title:"Reducción de ángulos",desc:'Vídeo del ejercicio',file:'videos/uno-contra-uno-1.mp4'},
+ {cat:'uno-contra-uno',title:"Salida a los pies",desc:'Vídeo del ejercicio',file:'videos/uno-contra-uno-2.mp4'},
+ {cat:'uno-contra-uno',title:"Duelo desde el lateral",desc:'Vídeo del ejercicio',file:'videos/uno-contra-uno-3.mp4'},
+ {cat:'uno-contra-uno',title:"Pase en profundidad",desc:'Vídeo del ejercicio',file:'videos/uno-contra-uno-4.mp4'},
+ {cat:'reflejos',title:"Pelotas de tenis contra la pared",desc:'Vídeo del ejercicio',file:'videos/reflejos (1).mp4'},
+ {cat:'reflejos',title:"Reacción a dos balones",desc:'Vídeo del ejercicio',file:'videos/reflejos-2.mp4'},
+ {cat:'reflejos',title:"Disparos a corta distancia",desc:'Vídeo del ejercicio',file:'videos/reflejos-3.mp4'},
+ {cat:'reflejos',title:"Rebotes imprevistos",desc:'Vídeo del ejercicio',file:'videos/reflejos-4.mp4'},
+];
+let CUR=null;
+function ytId(u){u=String(u||'');const m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:(/^[A-Za-z0-9_-]{11}$/.test(u)?u:null)}
+function renderVids(){
+ const box=document.getElementById('cV');box.replaceChildren();
+ if(!CUR)return;
+ VIDEOS.filter(v=>v.cat===CUR).forEach(v=>{
+  let m;const id=ytId(v.yt);
+  if(id){m=document.createElement('iframe');m.src='https://www.youtube-nocookie.com/embed/'+id;m.title=v.title||'Vídeo';m.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';m.allowFullscreen=true;m.loading='lazy';m.className='yt'}
+  else if(v.file){m=document.createElement('video');m.controls=true;m.preload='metadata';m.playsInline=true;m.src=encodeURI(v.file)}
+  else return;
+  const c=el('article','vc'),d=el('div','in');d.append(el('h3',null,v.title||''));
+  if(!id)m.addEventListener('error',()=>c.remove());
+  if(v.desc)d.append(el('p',null,v.desc));
+  c.append(m,d);box.append(c)});
+}
+function renderAdmin(){}
+function renderLocked(c){
+ const box=document.getElementById('cK');box.replaceChildren();
+ ['Vídeo explicado','Sesión completa'].forEach(n=>{
+  const a=el('a','lk');a.href='#premium';
+  const w=el('div','lkw');w.append(el('div','th'));
+  const o=el('div','lko');o.append(el('b',null,'🔒'),el('span',null,'Para ver este vídeo tienes que ser premium'));
+  w.append(o);
+  const d=el('div','in');d.append(el('h3',null,n+' · '+c.t),el('p',null,'Pulsa para ver la zona premium'));
+  a.append(w,d);box.append(a)});
+}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
